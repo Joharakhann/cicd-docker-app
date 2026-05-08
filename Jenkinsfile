@@ -10,7 +10,7 @@ pipeline {
 
         stage('Build Docker Image') {
             steps {
-                bat 'docker build -t %IMAGE_NAME%:%TAG% .'
+                sh 'docker build -t $IMAGE_NAME:$TAG .'
             }
         }
 
@@ -22,10 +22,10 @@ pipeline {
 
         stage('Deploy Container') {
             steps {
-                bat '''
-                docker stop cicd-container || exit 0
-                docker rm cicd-container || exit 0
-                docker run -d -p 5002:5000 --name cicd-container %IMAGE_NAME%:%TAG%
+                sh '''
+                docker stop cicd-container || true
+                docker rm cicd-container || true
+                docker run -d -p 5002:5000 --name cicd-container $IMAGE_NAME:$TAG
                 '''
             }
         }
