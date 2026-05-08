@@ -11,7 +11,7 @@ pipeline {
 
         stage('Clone Repo') {
             steps {
-                git 'https://github.com/johara02/cicd-docker-app.git'
+               git 'https://github.com/Joharakhann/cicd-docker-app.git'
             }
         }
 
