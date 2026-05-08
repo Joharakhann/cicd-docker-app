@@ -1,5 +1,4 @@
 pipeline {
-
     agent any
 
     environment {
@@ -8,12 +7,6 @@ pipeline {
     }
 
     stages {
-
-        stage('Clone Repo') {
-            steps {
-               git 'https://github.com/Joharakhann/cicd-docker-app.git'
-            }
-        }
 
         stage('Build Docker Image') {
             steps {
